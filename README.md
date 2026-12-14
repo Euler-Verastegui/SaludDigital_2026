@@ -25,7 +25,8 @@ SaludDigital_2026/
 │   ├── job_jenkins2.png
 │   ├── job_jenkins3.png
 │   ├── job_jenkins4.png
-│   └── job_jenkins5.png
+│   ├── job_jenkins5.png
+│   └── job_jenkins6.png
 │
 ├── git/
 │   ├── 1er_commit.png
@@ -45,4 +46,28 @@ SaludDigital_2026/
 │
 ├── .env.example
 ├── .gitignore
+├── main.ipynb
 └── README.md
+```
+
+## 🔍 Fases del Proyecto
+1. **Fase 1 – Creación de Archivos (`1_Crear_Carpetas.ipynb`):** Creación automatizada de la estructura de carpetas (`data`, `database`, `reports`, `ci`, `git`, `scripts`) utilizando `os` y `pathlib`.
+2. **Fase 2 – Definición de Esquema (`2_Crear_Estructura.ipynb`):** Definición del esquema estándar en `data/base.csv`.
+3. **Fase 3 – Generación de Datos Aleatorios (`3_Generar_Data_Turismo.ipynb`):** Simulación de **100,500 registros** en `data/pacientes.csv` incluyendo valores nulos, cadenas `"NA"`, edades atípicas, formatos de fecha mixtos y 500 registros duplicados.
+4. **Fase 4 – Proceso ETL (`4_Proceso_ETL.ipynb`):** Depuración de duplicados, imputación de valores nulos, normalización de categorías y estandarización de fechas (`YYYY-MM-DD`), exportando **100,000 registros limpios** en `database/pacientes_clean.csv`.
+5. **Fase 5 – Carga en MongoDB (`5_Loading_MongoDB.ipynb`):** Inserción y verificación de los **100,000 documentos** en la base de datos `SaludDigital_2026`, colección `pacientes`.
+6. **Fase 6 – Visualización de Datos (`6_Reportes.ipynb`):** Generación de los 4 reportes analíticos en `reports/` (`pacientes_atendidos_por_servicio.png`, `distribución_por_sexo.png`, `distribución_de_edades.png` y `promedio_de_montos_por_distrito.png`).
+
+## ⚙️ Orquestador del Flujo (`main.ipynb`)
+Notebook maestro ubicado en la raíz del proyecto que ejecuta de manera secuencial y automatizada los 6 notebooks de la carpeta `scripts/` (desde la creación de carpetas hasta la exportación de los reportes desde MongoDB).
+
+## 📊 Resultados Visuales y Conclusiones
+- **Demanda por Servicio:** Medicina General lidera la atención ambulatoria con más de 22,000 pacientes, seguida de Pediatría y Odontología.
+- **Distribución Demográfica:** Se observa una distribución equilibrada entre pacientes de sexo femenino y masculino a lo largo de todos los rangos etarios (1 a 89 años).
+- **Impacto del Proceso ETL:** La depuración permitió eliminar el 100 % de duplicados e inconsistencias antes de la persistencia en MongoDB, garantizando integridad analítica.
+
+## 👨‍🏫 Autor
+Proyecto desarrollado aplicando conceptos de Big Data, VS Code, Python, MongoDB y Jenkins.  
+**Estudiante:** Euler Leonard Verástegui  
+**Docente:** Jaime Llanos Bardales  
+**Fecha:** 14.12.2026
